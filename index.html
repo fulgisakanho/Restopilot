@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RestoPilot — Gestion restaurant Bénin & UEMOA</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --or:#d4a843;--or2:#f0c860;--bg:#090c09;--bg2:#0f130f;--bg3:#161a16;
+  --tx:#edf0eb;--tx2:#9ea89b;--tx3:#5a645a;--rd:#ff6b6b;--gr:#3daa5c;
+  --bo:rgba(255,255,255,.07);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--or)}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.85rem 1.5rem;
+  background:rgba(9,12,9,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--bo);
+}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--or)}
+.nav-links{display:flex;gap:1.4rem;align-items:center}
+.nav-links a{color:var(--tx2);text-decoration:none;font-size:.83rem;transition:.15s}
+.nav-links a:hover{color:var(--or)}
+.nav-cta{background:linear-gradient(135deg,var(--or),var(--or2));color:#0a0c0a;border:none;border-radius:7px;padding:.42rem .95rem;font-size:.82rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:7rem 1.2rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=70') center/cover;
+  opacity:.18;
+}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(9,12,9,.3) 0%,rgba(9,12,9,.92) 70%)}
+.hero-content{position:relative;z-index:1;max-width:720px;margin:0 auto}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(212,168,67,.12);border:1px solid rgba(212,168,67,.25);border-radius:20px;padding:.32rem .85rem;font-size:.73rem;color:var(--or);margin-bottom:1.4rem}
+.hero-tag span{width:6px;height:6px;background:var(--or);border-radius:50%;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,6vw,4rem);font-weight:800;line-height:1.08;margin-bottom:1.1rem}
+h1 em{font-style:normal;color:var(--or)}
+.hero-sub{font-size:clamp(.9rem,2.5vw,1.05rem);color:var(--tx2);max-width:520px;margin:0 auto 2rem;line-height:1.65}
+.hero-btns{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.btn-p{background:linear-gradient(135deg,var(--or),var(--or2));color:#090c09;border:none;border-radius:9px;padding:.7rem 1.5rem;font-size:.88rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s;text-decoration:none;display:inline-block}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(212,168,67,.28)}
+.btn-s{background:transparent;color:var(--tx);border:1px solid var(--bo);border-radius:9px;padding:.7rem 1.5rem;font-size:.88rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s;text-decoration:none;display:inline-block}
+.btn-s:hover{border-color:var(--or);color:var(--or)}
+.hero-stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--bo)}
+.hstat{text-align:center}
+.hstat-n{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--or)}
+.hstat-l{font-size:.73rem;color:var(--tx3);margin-top:.15rem}
+
+/* ── PHONE MOCKUP ANIMÉ ── */
+.mockup-section{padding:5rem 1.2rem;position:relative;overflow:hidden}
+.mockup-section::before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(212,168,67,.06) 0%,transparent 70%);pointer-events:none}
+.mockup-wrap{display:flex;align-items:center;gap:3rem;max-width:980px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.phone{
+  width:220px;height:440px;border-radius:28px;
+  border:2px solid rgba(212,168,67,.3);
+  background:#0f130f;
+  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(212,168,67,.08);
+  overflow:hidden;position:relative;flex-shrink:0;
+}
+.phone-notch{width:60px;height:12px;background:#090c09;border-radius:0 0 8px 8px;margin:0 auto;position:relative;z-index:2}
+.phone-screen{padding:.5rem;height:calc(100% - 24px);overflow:hidden}
+.screen-frame{height:100%;border-radius:10px;overflow:hidden;position:relative}
+.tab-anim{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.tab-anim.show{opacity:1}
+/* Écrans simulés */
+.sc-login{background:linear-gradient(160deg,#0a0d0a,#131813);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;text-align:center}
+.sc-logo{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--or);margin:.5rem 0 .2rem}
+.sc-stars{color:var(--or);font-size:.65rem;letter-spacing:.2em;margin-bottom:.8rem}
+.sc-inp{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:6px;height:28px;width:100%;margin-bottom:.5rem}
+.sc-btn-l{background:linear-gradient(135deg,var(--or),var(--or2));border-radius:6px;height:30px;width:100%;margin-top:.3rem}
+.sc-dash{background:#0f130f;padding:.6rem}
+.sc-kpi-g{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin-bottom:.5rem}
+.sc-kpi{background:#161a16;border-radius:7px;padding:.4rem;border:1px solid rgba(212,168,67,.08)}
+.sc-kpi-v{font-family:'Syne',sans-serif;font-size:.75rem;font-weight:800;color:var(--or)}
+.sc-kpi-l{font-size:.45rem;color:var(--tx3);margin-top:1px}
+.sc-bars{display:flex;align-items:flex-end;gap:2px;height:32px;background:#161a16;border-radius:6px;padding:4px;margin-bottom:.4rem}
+.sc-bar{flex:1;background:rgba(212,168,67,.2);border-radius:2px 2px 0 0;transition:.5s}
+.sc-bar.hi{background:var(--or)}
+.sc-cmd{background:#0f130f;padding:.5rem}
+.sc-order{background:#161a16;border-radius:8px;padding:.45rem;margin-bottom:.32rem;border-left:2.5px solid var(--or)}
+.sc-on{font-size:.56rem;font-weight:600;color:var(--tx);margin-bottom:2px}
+.sc-oit{font-size:.47rem;color:var(--tx3)}
+.sc-bdg{display:inline-block;font-size:.4rem;padding:1px 4px;border-radius:4px;margin-top:2px}
+.sc-pay{background:#0f130f;padding:.5rem}
+.sc-qr-wrap{background:#fff;border-radius:8px;padding:8px;width:80px;height:80px;margin:.3rem auto;display:flex;align-items:center;justify-content:center}
+.sc-amt{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:800;color:var(--or);text-align:center;margin-bottom:.25rem}
+.sc-confirm{background:rgba(61,170,92,.15);border:1px solid rgba(61,170,92,.25);border-radius:6px;font-size:.47rem;color:#3daa5c;padding:.35rem;text-align:center}
+/* KDS */
+.sc-kds{background:#0f130f;padding:.5rem}
+.sc-kds-card{background:#161a16;border-radius:7px;padding:.4rem;margin-bottom:.32rem;border-top:2px solid var(--or)}
+.sc-kds-t{font-size:.55rem;font-weight:600;color:var(--tx);margin-bottom:2px}
+.sc-kds-its{font-size:.45rem;color:var(--tx3)}
+.sc-kds-btn{background:rgba(212,168,67,.15);border-radius:4px;font-size:.42rem;color:var(--or);padding:2px 5px;display:inline-block;margin-top:3px}
+
+/* Phone labels */
+.phone-label{
+  position:absolute;bottom:-2rem;left:50%;transform:translateX(-50%);
+  font-size:.68rem;color:var(--tx3);white-space:nowrap;font-weight:500;
+}
+
+/* Mockup texte */
+.mockup-txt{max-width:400px}
+.mockup-eyebrow{font-size:.7rem;color:var(--or);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem}
+.mockup-txt h2{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,4vw,2.1rem);font-weight:800;line-height:1.15;margin-bottom:.85rem}
+.mockup-txt p{color:var(--tx2);line-height:1.7;margin-bottom:1.1rem;font-size:.9rem}
+.feat-list{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.feat-list li{display:flex;align-items:flex-start;gap:.65rem;font-size:.85rem;color:var(--tx2)}
+.feat-list li::before{content:'✓';color:var(--or);font-weight:700;flex-shrink:0;margin-top:1px}
+.feat-list li strong{color:var(--tx)}
+
+/* ── RÔLES ── */
+.roles-section{padding:5rem 1.2rem;background:var(--bg2)}
+.section-head{text-align:center;margin-bottom:3rem}
+.section-eyebrow{font-size:.7rem;color:var(--or);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.65rem}
+.section-head h2{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.15}
+.section-head p{color:var(--tx2);margin-top:.65rem;font-size:.88rem;max-width:480px;margin-left:auto;margin-right:auto}
+.roles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;max-width:900px;margin:0 auto}
+.role-card{
+  background:var(--bg3);border:1px solid var(--bo);border-radius:14px;
+  padding:1.3rem;cursor:default;transition:.2s;
+  border-top:3px solid transparent;
+}
+.role-card:hover{border-top-color:var(--or);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.role-icon{font-size:1.8rem;margin-bottom:.65rem}
+.role-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.35rem}
+.role-desc{font-size:.78rem;color:var(--tx2);line-height:1.55;margin-bottom:.65rem}
+.role-perms{display:flex;flex-wrap:wrap;gap:.3rem}
+.perm{font-size:.62rem;padding:.18rem .5rem;border-radius:10px;background:rgba(212,168,67,.1);color:var(--or);border:1px solid rgba(212,168,67,.15)}
+
+/* ── PAIEMENTS ── */
+.pay-section{padding:5rem 1.2rem}
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.85rem;max-width:700px;margin:2rem auto 0}
+.pay-card{
+  background:var(--bg2);border:1px solid var(--bo);border-radius:12px;
+  padding:1.1rem;text-align:center;transition:.2s;
+}
+.pay-card:hover{border-color:rgba(212,168,67,.3);transform:translateY(-2px)}
+.pay-card .icon{font-size:1.6rem;margin-bottom:.45rem}
+.pay-card .name{font-size:.78rem;font-weight:500;margin-bottom:.22rem}
+.pay-card .sub{font-size:.65rem;color:var(--tx3)}
+.pay-card .bdg{font-size:.6rem;margin-top:.35rem;display:inline-block;padding:.12rem .45rem;border-radius:8px;background:rgba(61,170,92,.12);color:#3daa5c}
+
+/* ── TÉMOIGNAGES ── */
+.testi-section{padding:5rem 1.2rem;background:var(--bg2)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;max-width:880px;margin:2.5rem auto 0}
+.testi-card{background:var(--bg3);border:1px solid var(--bo);border-radius:14px;padding:1.3rem}
+.testi-stars{color:var(--or);font-size:.7rem;letter-spacing:.15em;margin-bottom:.6rem}
+.testi-text{font-size:.84rem;color:var(--tx2);line-height:1.65;font-style:italic;margin-bottom:.9rem}
+.testi-text::before{content:'"';color:var(--or);font-size:1.2rem;line-height:0;vertical-align:-.2em}
+.testi-text::after{content:'"';color:var(--or);font-size:1.2rem;line-height:0;vertical-align:-.2em}
+.testi-author{display:flex;align-items:center;gap:.6rem}
+.testi-av{width:34px;height:34px;border-radius:50%;background:rgba(212,168,67,.15);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:.72rem;color:var(--or);flex-shrink:0}
+.testi-name{font-size:.8rem;font-weight:500}
+.testi-resto{font-size:.7rem;color:var(--tx3)}
+
+/* ── CTA FINAL ── */
+.cta-section{
+  padding:6rem 1.2rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(212,168,67,.08) 0%,transparent 70%);
+}
+.cta-section h2{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,5vw,2.8rem);font-weight:800;position:relative;margin-bottom:.85rem}
+.cta-section p{color:var(--tx2);margin-bottom:2rem;font-size:.9rem;position:relative;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.65}
+.cta-btns{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;position:relative;margin-bottom:2.5rem}
+.contact-row{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;position:relative}
+.contact-item{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--tx2)}
+.contact-item span:first-child{font-size:1rem}
+.contact-item a{color:var(--or);text-decoration:none}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--bo);padding:1.8rem 1.2rem;text-align:center;color:var(--tx3);font-size:.75rem}
+footer strong{color:var(--or)}
+
+/* ── ANIMATIONS SCROLL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .mockup-wrap{flex-direction:column;align-items:center}
+  .nav-links{gap:.9rem}
+  .hero-stats{gap:1.2rem}
+  .phone{width:180px;height:360px}
+}
+@media(max-width:480px){
+  .nav-links a:not(.nav-cta){display:none}
+  h1{font-size:1.9rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RestoPilot ★</div>
+  <div class="nav-links">
+    <a href="#solution">Solution</a>
+    <a href="#roles">Rôles</a>
+    <a href="#paiements">Paiements</a>
+    <a href="#contact" class="nav-cta">Nous contacter</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag"><span></span> Nouveau — Gestion restaurant 100% digitale</div>
+    <h1>Votre restaurant mérite<br><em>mieux que le papier</em></h1>
+    <p class="hero-sub">RestoPilot digitalise vos commandes, vos paiements Mobile Money et la supervision de votre équipe — sur téléphone, tablette ou PC.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-p">📲 Demander l'installation</a>
+      <a href="#solution" class="btn-s">Voir la démo</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n">5</div><div class="hstat-l">Rôles utilisateurs</div></div>
+      <div class="hstat"><div class="hstat-n">11</div><div class="hstat-l">Modules intégrés</div></div>
+      <div class="hstat"><div class="hstat-n">6</div><div class="hstat-l">Moyens de paiement</div></div>
+      <div class="hstat"><div class="hstat-n">24h</div><div class="hstat-l">Installation rapide</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MOCKUP ANIMÉ -->
+<section class="mockup-section reveal" id="solution">
+  <div class="mockup-wrap">
+    <!-- Téléphone animé -->
+    <div style="position:relative">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-frame">
+
+            <!-- LOGIN -->
+            <div class="tab-anim show" id="sc-0">
+              <div class="sc-login">
+                <div class="sc-stars">★★★★★</div>
+                <div class="sc-logo">RestoPilot</div>
+                <div style="font-size:.45rem;color:var(--tx3);margin-bottom:.8rem">Bénin & UEMOA</div>
+                <div class="sc-inp"></div>
+                <div class="sc-inp"></div>
+                <div class="sc-btn-l"></div>
+                <div style="display:flex;gap:5px;margin-top:.5rem;justify-content:center;flex-wrap:wrap">
+                  <div style="background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.15);border-radius:4px;padding:2px 6px;font-size:.4rem;color:var(--or)">📊 Directeur</div>
+                  <div style="background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.15);border-radius:4px;padding:2px 6px;font-size:.4rem;color:var(--or)">🍽 Serveur</div>
+                  <div style="background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.15);border-radius:4px;padding:2px 6px;font-size:.4rem;color:var(--or)">👨‍🍳 Chef</div>
+                  <div style="background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.15);border-radius:4px;padding:2px 6px;font-size:.4rem;color:var(--or)">💰 Caissier</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DASHBOARD -->
+            <div class="tab-anim" id="sc-1">
+              <div class="sc-dash">
+                <div style="font-size:.48rem;color:var(--tx3);margin-bottom:.35rem">Tableau de bord</div>
+                <div class="sc-kpi-g">
+                  <div class="sc-kpi"><div class="sc-kpi-v">187k F</div><div class="sc-kpi-l">CA du jour</div></div>
+                  <div class="sc-kpi"><div class="sc-kpi-v">34</div><div class="sc-kpi-l">Commandes</div></div>
+                  <div class="sc-kpi"><div class="sc-kpi-v">5 510 F</div><div class="sc-kpi-l">Ticket moy.</div></div>
+                  <div class="sc-kpi"><div class="sc-kpi-v">128</div><div class="sc-kpi-l">Fidèles</div></div>
+                </div>
+                <div class="sc-bars" id="sc-bars">
+                  <div class="sc-bar" style="height:30%"></div><div class="sc-bar" style="height:45%"></div>
+                  <div class="sc-bar" style="height:65%"></div><div class="sc-bar" style="height:80%"></div>
+                  <div class="sc-bar hi" style="height:100%"></div><div class="sc-bar" style="height:85%"></div>
+                  <div class="sc-bar" style="height:70%"></div>
+                </div>
+                <div style="font-size:.44rem;color:var(--or);font-weight:600;margin-bottom:.3rem">Stocks critiques</div>
+                <div style="background:#161a16;border-radius:5px;padding:.28rem .35rem;display:flex;justify-content:space-between;font-size:.43rem;color:var(--tx3)"><span>Tomates</span><span style="color:var(--rd)">1.2 kg</span></div>
+                <div style="background:#161a16;border-radius:5px;padding:.28rem .35rem;display:flex;justify-content:space-between;font-size:.43rem;color:var(--tx3);margin-top:2px"><span>Huile</span><span style="color:var(--rd)">0.5 L</span></div>
+              </div>
+            </div>
+
+            <!-- COMMANDES -->
+            <div class="tab-anim" id="sc-2">
+              <div class="sc-cmd">
+                <div style="font-size:.48rem;color:var(--tx3);margin-bottom:.35rem">Commandes & Tables</div>
+                <div class="sc-order">
+                  <div class="sc-on">Table 3 — #104 — 2 couverts</div>
+                  <div class="sc-oit">Poulet braisé yassa, Riz sauce arachide</div>
+                  <div class="sc-bdg" style="background:rgba(255,179,71,.15);color:var(--or)">En cuisine</div>
+                </div>
+                <div class="sc-order" style="border-left-color:var(--gr)">
+                  <div class="sc-on">Table 1 — #106 — 1 couvert</div>
+                  <div class="sc-oit">Accra de haricots, Fondant chocolat</div>
+                  <div class="sc-bdg" style="background:rgba(61,170,92,.15);color:var(--gr)">✓ Prête</div>
+                </div>
+                <div class="sc-order" style="border-left-color:var(--tx3)">
+                  <div class="sc-on">Table 7 — #105 — 4 couverts</div>
+                  <div class="sc-oit">Thiéboudienne, Brochettes de boeuf</div>
+                  <div class="sc-bdg" style="background:rgba(126,184,247,.12);color:#7eb8f7">Attente</div>
+                </div>
+                <div class="sc-order" style="border-left-color:var(--tx3)">
+                  <div class="sc-on">À emporter — #T01</div>
+                  <div class="sc-oit">Poisson grillé entier</div>
+                  <div class="sc-bdg" style="background:rgba(255,179,71,.15);color:var(--or)">En cuisine</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- KDS CUISINE -->
+            <div class="tab-anim" id="sc-3">
+              <div class="sc-kds">
+                <div style="font-size:.48rem;color:var(--tx3);margin-bottom:.35rem">Cuisine — KDS</div>
+                <div class="sc-kds-card">
+                  <div class="sc-kds-t">#104 — Table 3 — 18min</div>
+                  <div class="sc-kds-its">Poulet braisé yassa<br>Riz sauce arachide</div>
+                  <div class="sc-kds-btn">✓ Marquer prête</div>
+                </div>
+                <div class="sc-kds-card" style="border-top-color:#7eb8f7;opacity:.7">
+                  <div class="sc-kds-t">#105 — Table 7 — 4min</div>
+                  <div class="sc-kds-its">Thiéboudienne<br>Brochettes de boeuf</div>
+                  <div class="sc-kds-btn" style="background:rgba(255,179,71,.15);color:var(--or)">🍳 Démarrer</div>
+                </div>
+                <div class="sc-kds-card" style="border-top-color:var(--or);opacity:.85">
+                  <div class="sc-kds-t">#T01 — À emporter — 12min</div>
+                  <div class="sc-kds-its">Poisson grillé entier</div>
+                  <div class="sc-kds-btn">✓ Marquer prête</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- QR PAIEMENT -->
+            <div class="tab-anim" id="sc-4">
+              <div class="sc-pay">
+                <div style="font-size:.48rem;color:var(--tx3);margin-bottom:.35rem">Encaissement QR</div>
+                <div class="sc-amt">7 500 FCFA</div>
+                <div style="font-size:.44rem;color:var(--tx2);text-align:center;margin-bottom:.3rem">MTN MoMo — Table 3</div>
+                <div class="sc-qr-wrap">
+                  <svg width="64" height="64" viewBox="0 0 64 64">
+                    <rect width="64" height="64" fill="white"/>
+                    <rect x="2" y="2" width="20" height="20" fill="#0a0d0a"/>
+                    <rect x="4" y="4" width="16" height="16" fill="white"/>
+                    <rect x="6" y="6" width="12" height="12" fill="#0a0d0a"/>
+                    <rect x="42" y="2" width="20" height="20" fill="#0a0d0a"/>
+                    <rect x="44" y="4" width="16" height="16" fill="white"/>
+                    <rect x="46" y="6" width="12" height="12" fill="#0a0d0a"/>
+                    <rect x="2" y="42" width="20" height="20" fill="#0a0d0a"/>
+                    <rect x="4" y="44" width="16" height="16" fill="white"/>
+                    <rect x="6" y="46" width="12" height="12" fill="#0a0d0a"/>
+                    <rect x="26" y="2" width="4" height="4" fill="#0a0d0a"/>
+                    <rect x="32" y="2" width="4" height="4" fill="#0a0d0a"/>
+                    <rect x="26" y="8" width="8" height="4" fill="#0a0d0a"/>
+                    <rect x="36" y="8" width="4" height="4" fill="#0a0d0a"/>
+                    <rect x="26" y="14" width="4" height="4" fill="#0a0d0a"/>
+                    <rect x="34" y="14" width="8" height="4" fill="#0a0d0a"/>
+                    <rect x="26" y="26" width="12" height="12" fill="#d4a843"/>
+                  </svg>
+                </div>
+                <div class="sc-confirm">✓ Client a payé — confirmer ?</div>
+                <div style="display:flex;gap:.3rem;margin-top:.4rem">
+                  <div style="flex:1;background:rgba(255,107,107,.12);border-radius:5px;height:20px;font-size:.4rem;color:var(--rd);display:flex;align-items:center;justify-content:center">✕ Annuler</div>
+                  <div style="flex:1;background:rgba(61,170,92,.18);border-radius:5px;height:20px;font-size:.4rem;color:var(--gr);display:flex;align-items:center;justify-content:center">✓ Confirmer</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- Indicateur de tab -->
+      <div style="display:flex;gap:5px;justify-content:center;margin-top:1rem">
+        <div class="tab-dot active" id="dot-0"></div>
+        <div class="tab-dot" id="dot-1"></div>
+        <div class="tab-dot" id="dot-2"></div>
+        <div class="tab-dot" id="dot-3"></div>
+        <div class="tab-dot" id="dot-4"></div>
+      </div>
+      <style>
+      .tab-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.15);transition:.3s;cursor:pointer}
+      .tab-dot.active{background:var(--or);width:18px;border-radius:3px}
+      </style>
+      <div id="screen-label" style="text-align:center;font-size:.7rem;color:var(--tx3);margin-top:.55rem;min-height:1.2em"></div>
+    </div>
+
+    <!-- TEXTE -->
+    <div class="mockup-txt">
+      <div class="mockup-eyebrow">Pourquoi RestoPilot ?</div>
+      <h2>Tout votre restaurant<br>dans une seule application</h2>
+      <p>Du ticket de commande à l'encaissement Mobile Money, RestoPilot couvre l'intégralité de votre opération — sans aucune installation, sans abonnement cloud.</p>
+      <ul class="feat-list">
+        <li><strong>Commandes en temps réel</strong> — Le serveur envoie en cuisine depuis son téléphone</li>
+        <li><strong>KDS cuisine connecté</strong> — Le chef voit tout, priorise, confirme sans papier</li>
+        <li><strong>QR code de paiement</strong> — MTN MoMo, Wave, Moov, Orange Money</li>
+        <li><strong>Tableau de bord directeur</strong> — CA, marges, contrôle des serveurs</li>
+        <li><strong>Fonctionne hors ligne</strong> — Aucune dépendance internet permanente</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RÔLES -->
+<section class="roles-section" id="roles">
+  <div class="section-head reveal">
+    <div class="section-eyebrow">Organisation</div>
+    <h2>Un rôle précis pour chaque membre<br>de votre équipe</h2>
+    <p>Chacun voit uniquement ce dont il a besoin. Rien de plus, rien de moins.</p>
+  </div>
+  <div class="roles-grid">
+    <div class="role-card reveal">
+      <div class="role-icon">⚙️</div>
+      <div class="role-name">Administrateur</div>
+      <div class="role-desc">Configure l'application, gère les comptes, modifie les paramètres de paiement et les coordonnées bancaires.</div>
+      <div class="role-perms"><span class="perm">Tout</span><span class="perm">Configuration</span><span class="perm">Paiements</span></div>
+    </div>
+    <div class="role-card reveal">
+      <div class="role-icon">📊</div>
+      <div class="role-name">Directeur</div>
+      <div class="role-desc">Consulte tous les modules en lecture seule. CA, marges, transactions QR, stocks — contrôle total sans risque de modification.</div>
+      <div class="role-perms"><span class="perm">Lecture seule</span><span class="perm">Dashboard</span><span class="perm">Finance</span></div>
+    </div>
+    <div class="role-card reveal">
+      <div class="role-icon">🍽</div>
+      <div class="role-name">Serveur</div>
+      <div class="role-desc">Prend les commandes par table, génère les QR codes de paiement de façon autonome, gère ses clients.</div>
+      <div class="role-perms"><span class="perm">Commandes</span><span class="perm">QR Code</span><span class="perm">Clients</span></div>
+    </div>
+    <div class="role-card reveal">
+      <div class="role-icon">👨‍🍳</div>
+      <div class="role-name">Chef</div>
+      <div class="role-desc">Accède au KDS en temps réel, gère les stocks et les contrôles HACCP. Rien d'autre ne le distrait.</div>
+      <div class="role-perms"><span class="perm">Cuisine</span><span class="perm">Stocks</span><span class="perm">HACCP</span></div>
+    </div>
+    <div class="role-card reveal">
+      <div class="role-icon">💰</div>
+      <div class="role-name">Caissier(e)</div>
+      <div class="role-desc">Encaisse les paiements, contrôle les transactions QR des serveurs et détecte toute anomalie en temps réel.</div>
+      <div class="role-perms"><span class="perm">Encaissement</span><span class="perm">Contrôle</span><span class="perm">Anti-fraude</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE -->
+<section style="padding:4rem 1.2rem;text-align:center">
+  <div class="section-head reveal">
+    <div class="section-eyebrow">Installation</div>
+    <h2>Simple comme bonjour</h2>
+    <p>Pas d'app store, pas de compte cloud. On vient chez vous.</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center;max-width:780px;margin:2rem auto 0">
+    <div class="reveal" style="flex:1;min-width:180px;background:var(--bg2);border:1px solid var(--bo);border-radius:14px;padding:1.5rem;position:relative">
+      <div style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:rgba(212,168,67,.2);position:absolute;top:.7rem;right:.9rem">01</div>
+      <div style="font-size:1.8rem;margin-bottom:.6rem">📞</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.4rem">Contactez-nous</div>
+      <div style="font-size:.8rem;color:var(--tx2);line-height:1.6">Par WhatsApp ou par mail. On discute de votre restaurant et de vos besoins.</div>
+    </div>
+    <div class="reveal" style="flex:1;min-width:180px;background:var(--bg2);border:1px solid var(--bo);border-radius:14px;padding:1.5rem;position:relative">
+      <div style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:rgba(212,168,67,.2);position:absolute;top:.7rem;right:.9rem">02</div>
+      <div style="font-size:1.8rem;margin-bottom:.6rem">⚙️</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.4rem">On installe tout</div>
+      <div style="font-size:.8rem;color:var(--tx2);line-height:1.6">Nous configurons RestoPilot selon votre menu, vos tables, vos moyens de paiement et vos équipes.</div>
+    </div>
+    <div class="reveal" style="flex:1;min-width:180px;background:var(--bg2);border:1px solid var(--bo);border-radius:14px;padding:1.5rem;position:relative">
+      <div style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:rgba(212,168,67,.2);position:absolute;top:.7rem;right:.9rem">03</div>
+      <div style="font-size:1.8rem;margin-bottom:.6rem">🚀</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.4rem">Votre équipe est prête</div>
+      <div style="font-size:.8rem;color:var(--tx2);line-height:1.6">Formation rapide incluse. En moins de 24h, tout le monde maîtrise l'application.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIEMENTS -->
+<section class="pay-section reveal" id="paiements">
+  <div class="section-head">
+    <div class="section-eyebrow">Paiements</div>
+    <h2>Tous les moyens de paiement<br>de la zone UEMOA</h2>
+    <p>L'administrateur configure une fois, les serveurs encaissent instantanément.</p>
+  </div>
+  <div class="pay-grid">
+    <div class="pay-card"><div class="icon">🟡</div><div class="name">MTN MoMo</div><div class="sub">Mobile Money</div><div class="bdg">✓ QR Code</div></div>
+    <div class="pay-card"><div class="icon">🔵</div><div class="name">Moov Money</div><div class="sub">Mobile Money</div><div class="bdg">✓ QR Code</div></div>
+    <div class="pay-card"><div class="icon">🌊</div><div class="name">Wave</div><div class="sub">Mobile Money</div><div class="bdg">✓ QR Code</div></div>
+    <div class="pay-card"><div class="icon">🟠</div><div class="name">Orange Money</div><div class="sub">Mobile Money</div><div class="bdg">✓ QR Code</div></div>
+    <div class="pay-card"><div class="icon">💳</div><div class="name">Visa / Mastercard</div><div class="sub">Terminal TPE</div><div class="bdg">✓ GIM-UEMOA</div></div>
+    <div class="pay-card"><div class="icon">🏦</div><div class="name">Virement</div><div class="sub">Bancaire</div><div class="bdg">✓ IBAN / SWIFT</div></div>
+    <div class="pay-card"><div class="icon">💵</div><div class="name">Espèces</div><div class="sub">Paiement direct</div><div class="bdg">✓ Enregistré</div></div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="testi-section" id="temoignages">
+  <div class="section-head reveal">
+    <div class="section-eyebrow">Ils nous font confiance</div>
+    <h2>Ce que disent les restaurateurs</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">Depuis qu'on utilise RestoPilot, on ne perd plus aucune commande. Le chef reçoit directement sur l'écran cuisine et mes serveurs sont beaucoup plus sereins.</div>
+      <div class="testi-author"><div class="testi-av">RA</div><div><div class="testi-name">Roger Ahouandjinou</div><div class="testi-resto">Le Jardin d'Éden — Cotonou</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">Le QR code Mobile Money a changé notre façon d'encaisser. Les clients paient en 10 secondes, et moi je vois tout sur mon téléphone même quand je suis absent.</div>
+      <div class="testi-author"><div class="testi-av">FK</div><div><div class="testi-name">Fatou Kouyaté</div><div class="testi-resto">Saveurs d'Afrique — Lomé</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">Enfin un outil fait pour nous ! Le fait de pouvoir contrôler les paiements de chaque serveur m'a permis de détecter des irrégularités que je ne voyais pas avant.</div>
+      <div class="testi-author"><div class="testi-av">MN</div><div><div class="testi-name">Marie-Noëlle Dossou</div><div class="testi-resto">Villa Flamboyant — Cotonou</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="contact">
+  <h2>Prêt à digitaliser<br><em style="color:var(--or);font-style:normal">votre restaurant ?</em></h2>
+  <p>RestoPilot est installé par notre équipe directement dans votre restaurant. Contactez-nous — nous nous occupons de tout, rapidement et sans tracas.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/0166544563?text=Bonjour%2C%20je%20voudrais%20installer%20RestoPilot%20dans%20mon%20restaurant." class="btn-p" target="_blank" rel="noopener">📲 Demander l'installation</a>
+    <a href="mailto:fulgisakanho@gmail.com?subject=Installation%20RestoPilot&body=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20RestoPilot%20pour%20mon%20restaurant." class="btn-s">📧 Écrire par mail</a>
+  </div>
+  <div class="contact-row">
+    <div class="contact-item"><span>📱</span><span>WhatsApp : <a href="https://wa.me/0166544563" target="_blank" rel="noopener">01 66 54 45 63</a></span></div>
+    <div class="contact-item"><span>📱</span><span>Tél. : <a href="tel:0165838795">01 65 83 87 95</a></span></div>
+    <div class="contact-item"><span>📧</span><span><a href="mailto:fulgisakanho@gmail.com">fulgisakanho@gmail.com</a></span></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>RestoPilot</strong> — Gestion restaurant Bénin &amp; UEMOA &nbsp;·&nbsp; © 2026 &nbsp;·&nbsp;
+  <a href="mailto:fulgisakanho@gmail.com" style="color:var(--or);text-decoration:none">fulgisakanho@gmail.com</a> &nbsp;·&nbsp;
+  <a href="tel:0166544563" style="color:var(--or);text-decoration:none">01 66 54 45 63</a>
+</footer>
+
+<script>
+// ── ANIMATION TÉLÉPHONE ──
+var screens = ['sc-0','sc-1','sc-2','sc-3','sc-4'];
+var labels  = ['Connexion par rôle','Tableau de bord Directeur','Commandes & Tables','Cuisine — KDS','Paiement QR Mobile Money'];
+var curScreen = 0;
+var phoneInterval;
+
+function showScreen(idx){
+  screens.forEach(function(id,i){
+    var el = document.getElementById(id);
+    if(el) el.classList.toggle('show', i===idx);
+    var dot = document.getElementById('dot-'+i);
+    if(dot) dot.classList.toggle('active', i===idx);
+  });
+  var lbl = document.getElementById('screen-label');
+  if(lbl) lbl.textContent = labels[idx];
+}
+
+function nextScreen(){
+  curScreen = (curScreen + 1) % screens.length;
+  showScreen(curScreen);
+}
+
+// Auto-rotation toutes les 3 secondes
+phoneInterval = setInterval(nextScreen, 3000);
+showScreen(0);
+
+// Clic sur les dots
+for(var i=0;i<screens.length;i++){
+  (function(idx){
+    var dot = document.getElementById('dot-'+idx);
+    if(dot) dot.addEventListener('click', function(){
+      clearInterval(phoneInterval);
+      showScreen(idx);
+      curScreen = idx;
+      phoneInterval = setInterval(nextScreen, 3000);
+    });
+  })(i);
+}
+
+// ── ANIMATIONS SCROLL ──
+var reveals = document.querySelectorAll('.reveal');
+var observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+}, {threshold: 0.12});
+reveals.forEach(function(el){ observer.observe(el); });
+
+// ── Bouton download supprimé — contact direct ──
+</script>
+</body>
+</html>
